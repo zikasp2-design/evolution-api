@@ -57,4 +57,4 @@ ENV DOCKER_ENV=true
 
 EXPOSE 8080
 
-ENTRYPOINT ["/bin/bash", "-c", "mkdir -p /evolution/instances && . ./Docker/scripts/deploy_database.sh && npm run start:prod"]
+ENTRYPOINT ["/bin/bash", "-c", "echo '=== TESTE DE DIRETORIO ==='; mkdir -p /evolution/instances; ls -ld /evolution /evolution/instances; touch /evolution/instances/teste.txt; ls -l /evolution/instances; echo '=== FIM DO TESTE ==='; . ./Docker/scripts/deploy_database.sh && npm run start:prod"]
