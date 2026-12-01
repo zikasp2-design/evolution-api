@@ -39,7 +39,6 @@ ENV TZ=America/Sao_Paulo
 ENV DOCKER_ENV=true
 
 WORKDIR /evolution
-RUN rm -rf /evolution/instances && mkdir -p /tmp/evolution-instances && ln -s /tmp/evolution-instances /evolution/instances
 COPY --from=builder /evolution/package.json ./package.json
 COPY --from=builder /evolution/package-lock.json ./package-lock.json
 
@@ -52,6 +51,7 @@ COPY --from=builder /evolution/.env ./.env
 COPY --from=builder /evolution/Docker ./Docker
 COPY --from=builder /evolution/runWithProvider.js ./runWithProvider.js
 COPY --from=builder /evolution/tsup.config.ts ./tsup.config.ts
+RUN mkdir -p /evolution/instances && chmod 777 /evolution/instances
 
 ENV DOCKER_ENV=true
 
