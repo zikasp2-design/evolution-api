@@ -39,7 +39,7 @@ ENV TZ=America/Sao_Paulo
 ENV DOCKER_ENV=true
 
 WORKDIR /evolution
-RUN ln -s /tmp/evolution-instances /evolution/instances
+RUN rm -rf /evolution/instances && mkdir -p /tmp/evolution-instances && ln -s /tmp/evolution-instances /evolution/instances
 COPY --from=builder /evolution/package.json ./package.json
 COPY --from=builder /evolution/package-lock.json ./package-lock.json
 
